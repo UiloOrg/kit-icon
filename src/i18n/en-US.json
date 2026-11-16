@@ -1,0 +1,10 @@
+{
+  "meta.title": "Icon",
+  "meta.description": "Icon container with consistent sizing and accessibility.",
+  "props.size": "Size token or pixel value.",
+  "props.label": "Accessible name; omitted icons are decorative.",
+  "props.spin": "Rotate continuously for loading states.",
+  "slots.default": "SVG icon content.",
+  "examples.BasicDemo": "Basic usage",
+  "examples.StatesDemo": "States and inherited color"
+}
