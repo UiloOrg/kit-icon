@@ -26,7 +26,7 @@ const dimension = computed(() =>
     :class="{ 'is-spin': spin }"
     :style="{ width: dimension, height: dimension }"
     :role="label ? 'img' : undefined"
-    :aria-label="label || undefined"
+    v-bind="label ? { 'aria-label': label } : {}"
     :aria-hidden="label ? undefined : 'true'"
   >
     <slot />
@@ -40,7 +40,7 @@ const dimension = computed(() =>
   align-items: center;
   justify-content: center;
   color: inherit;
-  line-height: 1;
+  line-height: var(--uilo-line-height-none);
   vertical-align: middle;
 }
 
