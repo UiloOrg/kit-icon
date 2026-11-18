@@ -2,10 +2,11 @@
 
 > Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
 
-Icon container with consistent sizing and accessibility.
+Icon container with consistent sizing and accessibility, bundling preset icons and supporting custom SVG slots.
 
 - Category：Basic
-- Since：0.1.0
+- Since：0.1.1
+- Repository：[UiloOrg/kit-icon](https://github.com/UiloOrg/kit-icon)
 
 ## Install
 
@@ -13,71 +14,74 @@ Icon container with consistent sizing and accessibility.
 pnpm add @uilo/kit-icon
 ```
 
-Import styles：
-
-```ts
-import '@uilo/kit-icon/style.css';
-```
-
 ## Usage
 
 ```vue
 <script setup lang="ts">
-import { UIcon } from '@uilo/kit-icon';
+import { UIcon, iconRegistry } from '@uilo/kit-icon';
+
+const icons = Object.entries(iconRegistry);
 </script>
 
 <template>
-  <div class="example-row">
-    <UIcon size="sm" label="Search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="11" cy="11" r="7" />
-        <path d="m20 20-3.5-3.5" stroke-linecap="round" />
-      </svg>
-    </UIcon>
-    <UIcon size="md" label="Settings">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="12" cy="12" r="3" />
-        <path
-          d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"
-          stroke-linecap="round"
-        />
-      </svg>
-    </UIcon>
-    <UIcon size="lg" label="Done">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="m5 12 4.5 4.5L19 7" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </UIcon>
-  </div>
+  <ul class="all-icons">
+    <li v-for="[name, icon] in icons" :key="name" class="all-icons__item">
+      <UIcon size="lg"><component :is="icon" /></UIcon>
+      <span class="all-icons__name">{{ name }}</span>
+    </li>
+  </ul>
 </template>
 
 <style scoped>
-.example-row {
+.all-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: var(--uilo-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.all-icons__item {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  gap: var(--uilo-space-4);
+  gap: var(--uilo-space-2);
+  padding: var(--uilo-space-3);
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-md);
+  color: var(--uilo-color-text);
+}
+
+.all-icons__name {
+  font-size: var(--uilo-font-size-12);
+  color: var(--uilo-color-text-secondary);
+  word-break: break-all;
+  text-align: center;
 }
 </style>
 ```
+
+## Examples
+
+- `AllIconsDemo.en-US.vue`: All preset icons
+- `BasicDemo.en-US.vue`: Basic usage
+- `PresetDemo.en-US.vue`: PresetDemo
+- `StatesDemo.en-US.vue`: States and inherited color
 
 ## API
 
 ### Props
 
-| Prop     | Type      | Default | Description                                    |
-| -------- | --------- | ------- | ---------------------------------------------- |
-| `size?`  | `IconSize | number` | `'md'`                                         | Size token or pixel value. |
-| `label?` | `string`  | `—`     | Accessible name; omitted icons are decorative. |
-| `spin?`  | `boolean` | `false` | Rotate continuously for loading states.        |
+| Prop     | Type       | Default     | Description                                    |
+| -------- | ---------- | ----------- | ---------------------------------------------- |
+| `size?`  | `IconSize  | number`     | `'md'`                                         | Size token or pixel value. |
+| `name?`  | `IconName` | `undefined` | Preset icon name; omit when using the slot.    |
+| `label?` | `string`   | `—`         | Accessible name; omitted icons are decorative. |
+| `spin?`  | `boolean`  | `false`     | Rotate continuously for loading states.        |
 
 ### Slots
 
-| Slot      | Description       |
-| --------- | ----------------- |
-| `default` | SVG icon content. |
-
-## Examples
-
-- `BasicDemo.en-US.vue`: Basic usage
-- `StatesDemo.en-US.vue`: States and inherited color
+| Slot      | Description                                |
+| --------- | ------------------------------------------ |
+| `default` | Custom SVG icon content; overrides `name`. |

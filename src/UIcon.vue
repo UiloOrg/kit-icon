@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 
+import { iconRegistry } from './registry';
+
 import type { IconSize, Props, Slots } from './icon.types';
 
 const props = withDefaults(defineProps<Props>(), {
@@ -18,6 +20,8 @@ const SIZES: Record<IconSize, string> = {
 const dimension = computed(() =>
   typeof props.size === 'number' ? `${props.size}px` : (SIZES[props.size] ?? SIZES.md),
 );
+
+const preset = computed(() => (props.name ? iconRegistry[props.name] : null));
 </script>
 
 <template>
@@ -29,7 +33,9 @@ const dimension = computed(() =>
     v-bind="label ? { 'aria-label': label } : {}"
     :aria-hidden="label ? undefined : 'true'"
   >
-    <slot />
+    <slot>
+      <component :is="preset" v-if="preset" />
+    </slot>
   </span>
 </template>
 

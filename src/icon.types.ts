@@ -1,3 +1,5 @@
+import type { IconName } from './presets';
+
 /** 图标尺寸档位，对应 16 / 20 / 24px。 */
 export type IconSize = 'sm' | 'md' | 'lg';
 
@@ -9,6 +11,12 @@ export interface Props {
    * @en Size token or pixel value.
    */
   size?: IconSize | number;
+  /**
+   * 预置图标名称；使用插槽时可省略。
+   * @default undefined
+   * @en Preset icon name; omit when using the slot.
+   */
+  name?: IconName;
   /**
    * 可访问名称；不传时按装饰性图标处理（aria-hidden）。
    * @en Accessible name; omitted icons are decorative.
@@ -24,6 +32,8 @@ export interface Props {
 
 /** 图标容器插槽。 */
 export interface Slots {
-  /** SVG 图标内容。 */
-  default: () => unknown;
+  /** 自定义 SVG 图标内容；提供后覆盖 `name`。 */
+  default?: () => unknown;
 }
+
+export type { IconName };

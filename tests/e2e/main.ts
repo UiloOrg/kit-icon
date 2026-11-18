@@ -1,5 +1,6 @@
-import { createApp } from 'vue';
+import { createApp, h } from 'vue';
 
-import Demo from '../../examples/BasicDemo.vue';
+import AllIconsDemo from '../../examples/AllIconsDemo.vue';
+import PresetDemo from '../../examples/PresetDemo.vue';
 
-createApp(Demo).mount('#app');
+createApp({ render: () => h('div', [h(PresetDemo), h(AllIconsDemo)]) }).mount('#app');

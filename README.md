@@ -2,10 +2,11 @@
 
 > 自动生成，请修改 `src/*.types.ts` 的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
 
-统一图标尺寸与可访问性，内容由 SVG 插槽提供。
+统一图标尺寸与可访问性；内置常用预置图标，也支持 SVG 插槽自定义。
 
 - 分类：基础
-- 起始版本：0.1.0
+- 起始版本：0.1.1
+- 仓库：[UiloOrg/kit-icon](https://github.com/UiloOrg/kit-icon)
 
 ## 安装
 
@@ -13,71 +14,74 @@
 pnpm add @uilo/kit-icon
 ```
 
-按需引入样式：
-
-```ts
-import '@uilo/kit-icon/style.css';
-```
-
 ## 使用
 
 ```vue
 <script setup lang="ts">
-import { UIcon } from '@uilo/kit-icon';
+import { UIcon, iconRegistry } from '@uilo/kit-icon';
+
+const icons = Object.entries(iconRegistry);
 </script>
 
 <template>
-  <div class="example-row">
-    <UIcon size="sm" label="搜索">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="11" cy="11" r="7" />
-        <path d="m20 20-3.5-3.5" stroke-linecap="round" />
-      </svg>
-    </UIcon>
-    <UIcon size="md" label="设置">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="12" cy="12" r="3" />
-        <path
-          d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"
-          stroke-linecap="round"
-        />
-      </svg>
-    </UIcon>
-    <UIcon size="lg" label="完成">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="m5 12 4.5 4.5L19 7" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </UIcon>
-  </div>
+  <ul class="all-icons">
+    <li v-for="[name, icon] in icons" :key="name" class="all-icons__item">
+      <UIcon size="lg"><component :is="icon" /></UIcon>
+      <span class="all-icons__name">{{ name }}</span>
+    </li>
+  </ul>
 </template>
 
 <style scoped>
-.example-row {
+.all-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: var(--uilo-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.all-icons__item {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  gap: var(--uilo-space-4);
+  gap: var(--uilo-space-2);
+  padding: var(--uilo-space-3);
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-md);
+  color: var(--uilo-color-text);
+}
+
+.all-icons__name {
+  font-size: var(--uilo-font-size-12);
+  color: var(--uilo-color-text-secondary);
+  word-break: break-all;
+  text-align: center;
 }
 </style>
 ```
+
+## 示例
+
+- `AllIconsDemo.vue`：AllIconsDemo
+- `BasicDemo.vue`：基础用法
+- `PresetDemo.vue`：PresetDemo
+- `StatesDemo.vue`：状态
 
 ## API
 
 ### 属性
 
-| 属性     | 类型      | 默认值  | 说明                                                |
-| -------- | --------- | ------- | --------------------------------------------------- |
-| `size?`  | `IconSize | number` | `'md'`                                              | 尺寸档位或像素值。 |
-| `label?` | `string`  | `—`     | 可访问名称；不传时按装饰性图标处理（aria-hidden）。 |
-| `spin?`  | `boolean` | `false` | 是否旋转，用于加载态。                              |
+| 属性     | 类型       | 默认值      | 说明                                                |
+| -------- | ---------- | ----------- | --------------------------------------------------- |
+| `size?`  | `IconSize  | number`     | `'md'`                                              | 尺寸档位或像素值。 |
+| `name?`  | `IconName` | `undefined` | 预置图标名称；使用插槽时可省略。                    |
+| `label?` | `string`   | `—`         | 可访问名称；不传时按装饰性图标处理（aria-hidden）。 |
+| `spin?`  | `boolean`  | `false`     | 是否旋转，用于加载态。                              |
 
 ### 插槽
 
-| 插槽      | 说明           |
-| --------- | -------------- |
-| `default` | SVG 图标内容。 |
-
-## 示例
-
-- `BasicDemo.vue`：基础用法
-- `StatesDemo.vue`：状态
+| 插槽      | 说明                                     |
+| --------- | ---------------------------------------- |
+| `default` | 自定义 SVG 图标内容；提供后覆盖 `name`。 |

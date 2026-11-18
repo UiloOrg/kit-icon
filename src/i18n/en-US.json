@@ -1,10 +1,12 @@
 {
   "meta.title": "Icon",
-  "meta.description": "Icon container with consistent sizing and accessibility.",
+  "meta.description": "Icon container with consistent sizing and accessibility, bundling preset icons and supporting custom SVG slots.",
   "props.size": "Size token or pixel value.",
+  "props.name": "Preset icon name; omit when using the slot.",
   "props.label": "Accessible name; omitted icons are decorative.",
   "props.spin": "Rotate continuously for loading states.",
-  "slots.default": "SVG icon content.",
+  "slots.default": "Custom SVG icon content; overrides `name`.",
   "examples.BasicDemo": "Basic usage",
-  "examples.StatesDemo": "States and inherited color"
+  "examples.StatesDemo": "States and inherited color",
+  "examples.AllIconsDemo": "All preset icons"
 }
