@@ -4,18 +4,27 @@ import { UIcon } from '@uilo/kit-icon';
 
 <template>
   <div class="example-row">
-    <UIcon label="加载中" spin>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="12" cy="12" r="9" opacity="0.25" />
-        <path d="M21 12a9 9 0 0 0-9-9" stroke-linecap="round" />
-      </svg>
-    </UIcon>
-    <span class="example-text">继承当前文字颜色</span>
-    <UIcon :size="32" label="完成">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="m5 12 4.5 4.5L19 7" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </UIcon>
+    <section class="demo-item">
+      <h3 class="demo-item__title">加载动画</h3>
+      <UIcon name="refresh" spin size="lg" label="加载中" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">完成状态</h3>
+      <UIcon name="check" size="lg" label="完成" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">继承当前文字颜色</h3>
+      <span class="color-row">
+        <span class="color-sample is-success">
+          <UIcon name="check" size="lg" />
+          <span>成功</span>
+        </span>
+        <span class="color-sample is-danger">
+          <UIcon name="close" size="lg" />
+          <span>错误</span>
+        </span>
+      </span>
+    </section>
   </div>
 </template>
 
@@ -23,11 +32,42 @@ import { UIcon } from '@uilo/kit-icon';
 .example-row {
   display: flex;
   align-items: center;
-  gap: var(--uilo-space-3);
-  color: var(--uilo-color-action-primary);
+  gap: var(--uilo-space-4);
+  color: var(--uilo-color-text-primary);
 }
 
-.example-text {
+.color-row {
+  display: flex;
+  gap: var(--uilo-space-3);
+}
+
+.color-sample {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uilo-space-1);
   font-size: var(--uilo-font-size-13);
+}
+
+.color-sample.is-success {
+  color: var(--uilo-color-state-success);
+}
+
+.color-sample.is-danger {
+  color: var(--uilo-color-state-danger);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
 }
 </style>

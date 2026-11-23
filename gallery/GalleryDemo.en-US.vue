@@ -3,32 +3,92 @@ import { UIcon } from '@uilo/kit-icon';
 </script>
 
 <template>
-  <div class="gallery-icons">
-    <UIcon label="Search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="11" cy="11" r="7" />
-        <path d="m20 20-3.5-3.5" stroke-linecap="round" />
-      </svg>
-    </UIcon>
-    <UIcon label="Settings">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="12" cy="12" r="3" />
-        <path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke-linecap="round" />
-      </svg>
-    </UIcon>
-    <UIcon label="Done">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="m5 12 4.5 4.5L19 7" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </UIcon>
+  <div class="gallery-demo">
+    <div class="row">
+      <UIcon name="search" /><UIcon name="plus" /><UIcon name="close" /><UIcon
+        name="chevron-down"
+      /><UIcon name="filter" /><UIcon name="check" />
+    </div>
   </div>
 </template>
 
 <style scoped>
-.gallery-icons {
+.gallery-demo {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--uilo-space-2);
+  width: 180px;
+  padding: var(--uilo-space-3);
+  border-radius: var(--uilo-radius-lg);
+  background: var(--uilo-color-bg-surface);
+  box-shadow: var(--uilo-shadow-sm);
+}
+
+.gallery-demo > * {
+  flex-shrink: 0;
+}
+
+.row {
   display: flex;
   align-items: center;
-  gap: var(--uilo-space-3);
-  color: var(--uilo-color-text-primary);
+  gap: var(--uilo-space-2);
+}
+
+.block {
+  position: relative;
+  width: 100%;
+  height: 64px;
+}
+
+.media {
+  width: 100%;
+}
+
+.bar {
+  padding: var(--uilo-space-1) var(--uilo-space-2);
+  border-radius: var(--uilo-radius-sm);
+  background: var(--uilo-color-bg-subtle);
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-12);
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  border-radius: var(--uilo-radius-sm);
+  background: var(--uilo-color-brand-100);
+  color: var(--uilo-color-brand-700);
+  font-size: var(--uilo-font-size-12);
+}
+
+.wide {
+  width: 100%;
+}
+
+.caption {
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-12);
+}
+
+.block__lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uilo-space-1);
+  padding: var(--uilo-space-2);
+}
+
+.block__lines i {
+  height: var(--uilo-space-1);
+  border-radius: var(--uilo-radius-full);
+  background: var(--uilo-color-border-subtle);
+}
+
+.block__lines i:last-child {
+  width: 60%;
 }
 </style>

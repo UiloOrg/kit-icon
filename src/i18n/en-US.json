@@ -7,6 +7,7 @@
   "props.spin": "Rotate continuously for loading states.",
   "slots.default": "Custom SVG icon content; overrides `name`.",
   "examples.BasicDemo": "Basic usage",
-  "examples.StatesDemo": "States and inherited color",
-  "examples.AllIconsDemo": "All preset icons"
+  "examples.StatesDemo": "State icons",
+  "examples.AllIconsDemo": "All preset icons",
+  "examples.PresetDemo": "Preset icons"
 }
