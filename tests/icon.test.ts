@@ -1,3 +1,5 @@
+import { UiloConfigProvider } from '@uilo/kit-config';
+import { h } from 'vue';
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 
@@ -60,5 +62,13 @@ describe('预置图标', () => {
     for (const paths of Object.values(ICON_PATHS)) {
       expect(paths.length).toBeGreaterThan(0);
     }
+  });
+
+  it('未显式传 size 时跟随全局配置', () => {
+    const wrapper = mount(UiloConfigProvider, {
+      props: { config: { size: 'lg' } },
+      slots: { default: () => h(UIcon) },
+    });
+    expect(wrapper.find('.u-icon').attributes('style')).toContain('24px');
   });
 });
