@@ -1,6 +1,8 @@
 # UIcon Icon
 
-> Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
+[简体中文](https://github.com/UiloOrg/kit-icon/blob/main/README.md) | English
+
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
 Icon container with consistent sizing and accessibility, bundling preset icons and supporting custom SVG slots.
 
@@ -18,117 +20,89 @@ pnpm add @uilo/kit-icon
 
 ```vue
 <script setup lang="ts">
-import { copyText } from '@uilo/kit-clipboard';
-import { onBeforeUnmount, ref } from 'vue';
-
-import { UIcon, iconRegistry } from '@uilo/kit-icon';
-
-const icons = Object.entries(iconRegistry);
-const copied = ref('');
-let timer: ReturnType<typeof setTimeout> | null = null;
-
-const copy = async (name: string): Promise<void> => {
-  try {
-    await copyText(name);
-    copied.value = name;
-  } catch {
-    copied.value = '';
-    return;
-  }
-  if (timer) clearTimeout(timer);
-  timer = setTimeout(() => {
-    copied.value = '';
-  }, 1500);
-};
-
-onBeforeUnmount(() => {
-  if (timer) clearTimeout(timer);
-});
+import { UIcon } from '@uilo/kit-icon';
 </script>
 
 <template>
-  <ul class="all-icons">
-    <li v-for="[name, icon] in icons" :key="name" class="all-icons__item">
-      <button
-        type="button"
-        class="all-icons__button"
-        :aria-label="`Copy ${name}`"
-        @click="copy(name)"
-      >
-        <UIcon size="lg"><component :is="icon" /></UIcon>
-        <span class="all-icons__name">{{ copied === name ? 'Copied' : name }}</span>
-      </button>
-    </li>
-  </ul>
+  <div class="example-row">
+    <section class="demo-item">
+      <h3 class="demo-item__title">Basic icon</h3>
+      <UIcon name="search" label="Search" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Preset icon</h3>
+      <UIcon name="settings" label="Settings" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">State icon</h3>
+      <UIcon name="check" label="Done" />
+    </section>
+  </div>
 </template>
 
 <style scoped>
-.all-icons {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: var(--uilo-space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.all-icons__item {
+.example-row {
   display: flex;
-}
-
-.all-icons__button {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
   align-items: center;
+  gap: var(--uilo-space-4);
+  color: var(--uilo-color-text-primary);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
   gap: var(--uilo-space-2);
-  padding: var(--uilo-space-3);
-  border: 1px solid var(--uilo-color-border-default);
-  border-radius: var(--uilo-radius-md);
-  background: transparent;
-  color: var(--uilo-color-text);
-  cursor: pointer;
+  min-width: 0;
 }
 
-.all-icons__button:hover {
-  border-color: var(--uilo-color-action-primary);
-  background: var(--uilo-color-bg-subtle);
-}
-
-.all-icons__button:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
-}
-
-.all-icons__name {
-  font-size: var(--uilo-font-size-12);
+.demo-item__title {
+  margin: 0;
   color: var(--uilo-color-text-secondary);
-  word-break: break-all;
-  text-align: center;
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
 }
 </style>
 ```
 
 ## Examples
 
-- `AllIconsDemo.en-US.vue`: All preset icons
 - `BasicDemo.en-US.vue`: Basic usage
-- `PresetDemo.en-US.vue`: PresetDemo
-- `StatesDemo.en-US.vue`: States and inherited color
+- `AllIconsDemo.en-US.vue`: All preset icons
+- `PresetDemo.en-US.vue`: Preset icons
+- `StatesDemo.en-US.vue`: State icons
 
 ## API
 
 ### Props
 
-| Prop     | Type       | Default     | Description                                    |
-| -------- | ---------- | ----------- | ---------------------------------------------- |
-| `size?`  | `IconSize  | number`     | `'md'`                                         | Size token or pixel value. |
-| `name?`  | `IconName` | `undefined` | Preset icon name; omit when using the slot.    |
-| `label?` | `string`   | `—`         | Accessible name; omitted icons are decorative. |
-| `spin?`  | `boolean`  | `false`     | Rotate continuously for loading states.        |
+| Prop     | Type                 | Default     | Description                                                          |
+| -------- | -------------------- | ----------- | -------------------------------------------------------------------- |
+| `size?`  | `IconSize \| number` | `'md'`      | Size token or pixel value; falls back to the global config, then md. |
+| `name?`  | `IconName`           | `undefined` | Preset icon name; omit when using the slot.                          |
+| `label?` | `string`             | `—`         | Accessible name; omitted icons are decorative.                       |
+| `spin?`  | `boolean`            | `false`     | Rotate continuously for loading states.                              |
 
 ### Slots
 
-| Slot      | Description                                |
-| --------- | ------------------------------------------ |
-| `default` | Custom SVG icon content; overrides `name`. |
+| Slot      | Payload | Description                                |
+| --------- | ------- | ------------------------------------------ |
+| `default` | —       | Custom SVG icon content; overrides `name`. |
+
+### Type definitions
+
+#### `IconSize`
+
+图标尺寸档位，对应 16 / 20 / 24px。
+
+```ts
+'sm' | 'md' | 'lg';
+```
+
+#### `IconName`
+
+预置图标名称。
+
+```ts
+keyof typeof ICON_PATHS
+```
