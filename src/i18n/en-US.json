@@ -1,7 +1,7 @@
 {
   "meta.title": "Icon",
   "meta.description": "Icon container with consistent sizing and accessibility, bundling preset icons and supporting custom SVG slots.",
-  "props.size": "Size token or pixel value.",
+  "props.size": "Size token or pixel value; falls back to the global config, then md.",
   "props.name": "Preset icon name; omit when using the slot.",
   "props.label": "Accessible name; omitted icons are decorative.",
   "props.spin": "Rotate continuously for loading states.",
