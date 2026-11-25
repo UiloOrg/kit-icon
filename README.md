@@ -1,22 +1,22 @@
-# UIcon 图标
+# UIcon Icon
 
-简体中文 | [English](https://github.com/UiloOrg/kit-icon/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-icon/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-统一图标尺寸与可访问性；内置常用预置图标，也支持 SVG 插槽自定义。
+Icon container with consistent sizing and accessibility, bundling preset icons and supporting custom SVG slots.
 
-- 分类：基础
-- 起始版本：0.1.1
-- 仓库：[UiloOrg/kit-icon](https://github.com/UiloOrg/kit-icon)
+- Category：Basic
+- Since：0.1.1
+- Repository：[UiloOrg/kit-icon](https://github.com/UiloOrg/kit-icon)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-icon
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -26,16 +26,16 @@ import { UIcon } from '@uilo/kit-icon';
 <template>
   <div class="example-row">
     <section class="demo-item">
-      <h3 class="demo-item__title">基础图标</h3>
-      <UIcon name="search" label="搜索" />
+      <h3 class="demo-item__title">Basic icon</h3>
+      <UIcon name="search" label="Search" />
     </section>
     <section class="demo-item">
-      <h3 class="demo-item__title">预设图标</h3>
-      <UIcon name="settings" label="设置" />
+      <h3 class="demo-item__title">Preset icon</h3>
+      <UIcon name="settings" label="Settings" />
     </section>
     <section class="demo-item">
-      <h3 class="demo-item__title">状态图标</h3>
-      <UIcon name="check" label="完成" />
+      <h3 class="demo-item__title">State icon</h3>
+      <UIcon name="check" label="Done" />
     </section>
   </div>
 </template>
@@ -65,31 +65,31 @@ import { UIcon } from '@uilo/kit-icon';
 </style>
 ```
 
-## 示例
+## Examples
 
-- `BasicDemo.vue`：基础用法
-- `AllIconsDemo.vue`：全部图标
-- `PresetDemo.vue`：预设图标
-- `StatesDemo.vue`：状态图标
+- `BasicDemo.en-US.vue`: Basic usage
+- `AllIconsDemo.en-US.vue`: All preset icons
+- `PresetDemo.en-US.vue`: Preset icons
+- `StatesDemo.en-US.vue`: State icons
 
 ## API
 
-### 属性
+### Props
 
-| 属性     | 类型                 | 默认值      | 说明                                                        |
-| -------- | -------------------- | ----------- | ----------------------------------------------------------- |
-| `size?`  | `IconSize \| number` | `'md'`      | 尺寸档位或像素值；档位未传入时跟随全局配置，未配置回退 md。 |
-| `name?`  | `IconName`           | `undefined` | 预置图标名称；使用插槽时可省略。                            |
-| `label?` | `string`             | `—`         | 可访问名称；不传时按装饰性图标处理（aria-hidden）。         |
-| `spin?`  | `boolean`            | `false`     | 是否旋转，用于加载态。                                      |
+| Prop     | Type                 | Default     | Description                                                          |
+| -------- | -------------------- | ----------- | -------------------------------------------------------------------- |
+| `size?`  | `IconSize \| number` | `'md'`      | Size token or pixel value; falls back to the global config, then md. |
+| `name?`  | `IconName`           | `undefined` | Preset icon name; omit when using the slot.                          |
+| `label?` | `string`             | `—`         | Accessible name; omitted icons are decorative.                       |
+| `spin?`  | `boolean`            | `false`     | Rotate continuously for loading states.                              |
 
-### 插槽
+### Slots
 
-| 插槽      | 参数 | 说明                                     |
-| --------- | ---- | ---------------------------------------- |
-| `default` | —    | 自定义 SVG 图标内容；提供后覆盖 `name`。 |
+| Slot      | Payload | Description                                |
+| --------- | ------- | ------------------------------------------ |
+| `default` | —       | Custom SVG icon content; overrides `name`. |
 
-### 类型定义
+### Type definitions
 
 #### `IconSize`
 
