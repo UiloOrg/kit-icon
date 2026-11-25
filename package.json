@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-icon",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Uilo 前端基础库 UIcon 图标容器",
   "type": "module",
   "main": "./dist/index.js",
@@ -81,5 +81,9 @@
   "dependencies": {
     "@uilo/kit-tokens": "^0.1.1",
     "@uilo/kit-style": "^0.1.0"
+  },
+  "uilo": {
+    "name": "UIcon",
+    "since": "0.1.1"
   }
 }
