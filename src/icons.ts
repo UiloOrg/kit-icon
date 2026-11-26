@@ -36,6 +36,10 @@ export const UIconPlus = /* @__PURE__ */ createIcon('UIconPlus', ICON_PATHS['plu
 export const UIconMinus = /* @__PURE__ */ createIcon('UIconMinus', ICON_PATHS['minus']);
 export const UIconSearch = /* @__PURE__ */ createIcon('UIconSearch', ICON_PATHS['search']);
 export const UIconRefresh = /* @__PURE__ */ createIcon('UIconRefresh', ICON_PATHS['refresh']);
+export const UIconRotate = /* @__PURE__ */ createIcon('UIconRotate', ICON_PATHS['rotate']);
+export const UIconUndo = /* @__PURE__ */ createIcon('UIconUndo', ICON_PATHS['undo']);
+export const UIconZoomIn = /* @__PURE__ */ createIcon('UIconZoomIn', ICON_PATHS['zoom-in']);
+export const UIconZoomOut = /* @__PURE__ */ createIcon('UIconZoomOut', ICON_PATHS['zoom-out']);
 export const UIconSettings = /* @__PURE__ */ createIcon('UIconSettings', ICON_PATHS['settings']);
 export const UIconMoreHorizontal = /* @__PURE__ */ createIcon(
   'UIconMoreHorizontal',
