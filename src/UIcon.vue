@@ -1,7 +1,10 @@
 <script lang="ts">
 import type { IconName } from './presets';
 
-/** 图标尺寸档位，对应 16 / 20 / 24px。 */
+/**
+ * 图标尺寸档位，对应 16 / 20 / 24px。
+ * @en Icon size, corresponding to 16 / 20 / 24px.
+ */
 export type IconSize = 'sm' | 'md' | 'lg';
 
 /** 图标容器属性。 */

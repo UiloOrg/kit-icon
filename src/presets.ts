@@ -90,5 +90,8 @@ export const ICON_PATHS = {
   ],
 } as const;
 
-/** 预置图标名称。 */
+/**
+ * 预置图标名称。
+ * @en Preset icon name.
+ */
 export type IconName = keyof typeof ICON_PATHS;
