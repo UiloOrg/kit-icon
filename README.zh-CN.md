@@ -46,6 +46,14 @@ import { UIcon } from '@uilo/kit-icon';
       <h3 class="demo-item__title">状态图标</h3>
       <UIcon name="check" label="完成" />
     </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">自定义颜色</h3>
+      <UIcon name="heart" size="lg" color="var(--uilo-color-state-danger)" label="收藏" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">描边宽度</h3>
+      <UIcon name="star" size="lg" :stroke-width="1.5" label="星标" />
+    </section>
   </div>
 </template>
 
@@ -324,12 +332,14 @@ import { UIcon } from '@uilo/kit-icon';
 
 ### 属性
 
-| 属性     | 类型                 | 默认值      | 说明                                                        |
-| -------- | -------------------- | ----------- | ----------------------------------------------------------- |
-| `size?`  | `IconSize \| number` | `'md'`      | 尺寸档位或像素值；档位未传入时跟随全局配置，未配置回退 md。 |
-| `name?`  | `IconName`           | `undefined` | 预置图标名称；使用插槽时可省略。                            |
-| `label?` | `string`             | `—`         | 可访问名称；不传时按装饰性图标处理（aria-hidden）。         |
-| `spin?`  | `boolean`            | `false`     | 是否旋转，用于加载态。                                      |
+| 属性           | 类型                 | 默认值      | 说明                                                        |
+| -------------- | -------------------- | ----------- | ----------------------------------------------------------- |
+| `size?`        | `IconSize \| number` | `'md'`      | 尺寸档位或像素值；档位未传入时跟随全局配置，未配置回退 md。 |
+| `name?`        | `IconName`           | `undefined` | 预置图标名称；使用插槽时可省略。                            |
+| `label?`       | `string`             | `—`         | 可访问名称；不传时按装饰性图标处理（aria-hidden）。         |
+| `spin?`        | `boolean`            | `false`     | 是否旋转，用于加载态。                                      |
+| `color?`       | `string`             | `—`         | 图标颜色；不传时继承当前文字颜色。                          |
+| `strokeWidth?` | `number \| string`   | `—`         | SVG 描边宽度；不传时保留图标自身设置。                      |
 
 ### 插槽
 

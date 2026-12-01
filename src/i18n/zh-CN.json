@@ -1,7 +1,15 @@
 {
   "meta.title": "图标",
   "meta.description": "统一图标尺寸与可访问性；内置常用预置图标，也支持 SVG 插槽自定义。",
+  "props.size": "尺寸档位或像素值；档位未传入时跟随全局配置，未配置回退 md。",
+  "props.name": "预置图标名称；使用插槽时可省略。",
+  "props.label": "可访问名称；不传时按装饰性图标处理（aria-hidden）。",
+  "props.spin": "是否旋转，用于加载态。",
+  "props.color": "图标颜色；不传时继承当前文字颜色。",
+  "props.strokeWidth": "SVG 描边宽度；不传时保留图标自身设置。",
+  "slots.default": "自定义 SVG 图标内容；提供后覆盖 `name`。",
+  "examples.BasicDemo": "基础用法",
+  "examples.StatesDemo": "状态图标",
   "examples.AllIconsDemo": "全部图标",
-  "examples.PresetDemo": "预设图标",
-  "examples.StatesDemo": "状态图标"
+  "examples.PresetDemo": "预设图标"
 }

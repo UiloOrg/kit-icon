@@ -5,6 +5,8 @@
   "props.name": "Preset icon name; omit when using the slot.",
   "props.label": "Accessible name; omitted icons are decorative.",
   "props.spin": "Rotate continuously for loading states.",
+  "props.color": "Icon color; inherits the current text color when omitted.",
+  "props.strokeWidth": "SVG stroke width; keeps the icon default when omitted.",
   "slots.default": "Custom SVG icon content; overrides `name`.",
   "examples.BasicDemo": "Basic usage",
   "examples.StatesDemo": "State icons",

@@ -32,6 +32,16 @@ export interface Props {
    * @en Rotate continuously for loading states.
    */
   spin?: boolean;
+  /**
+   * 图标颜色；不传时继承当前文字颜色。
+   * @en Icon color; inherits the current text color when omitted.
+   */
+  color?: string;
+  /**
+   * SVG 描边宽度；不传时保留图标自身设置。
+   * @en SVG stroke width; keeps the icon default when omitted.
+   */
+  strokeWidth?: number | string;
 }
 
 /** 图标容器插槽。 */
@@ -51,6 +61,7 @@ import { iconRegistry } from './registry';
 
 const props = withDefaults(defineProps<Props>(), {
   spin: false,
+  color: '',
 });
 defineSlots<Slots>();
 
@@ -67,13 +78,25 @@ const dimension = computed(() =>
 );
 
 const preset = computed(() => (props.name ? iconRegistry[props.name] : null));
+
+const rootStyle = computed(() => {
+  const style: Record<string, string> = {
+    width: dimension.value,
+    height: dimension.value,
+  };
+  if (props.color) style.color = props.color;
+  if (props.strokeWidth !== undefined) {
+    style['--uilo-icon-stroke-width'] = String(props.strokeWidth);
+  }
+  return style;
+});
 </script>
 
 <template>
   <span
     class="u-icon"
-    :class="{ 'is-spin': spin }"
-    :style="{ width: dimension, height: dimension }"
+    :class="{ 'is-spin': spin, 'has-stroke-width': strokeWidth !== undefined }"
+    :style="rootStyle"
     :role="label ? 'img' : undefined"
     v-bind="label ? { 'aria-label': label } : {}"
     :aria-hidden="label ? undefined : 'true'"
@@ -99,6 +122,10 @@ const preset = computed(() => (props.name ? iconRegistry[props.name] : null));
   display: block;
   width: 100%;
   height: 100%;
+}
+
+.u-icon.has-stroke-width :deep(svg) {
+  stroke-width: var(--uilo-icon-stroke-width);
 }
 
 .u-icon.is-spin {

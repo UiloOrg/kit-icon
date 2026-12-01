@@ -46,6 +46,14 @@ import { UIcon } from '@uilo/kit-icon';
       <h3 class="demo-item__title">State icon</h3>
       <UIcon name="check" label="Done" />
     </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Custom color</h3>
+      <UIcon name="heart" size="lg" color="var(--uilo-color-state-danger)" label="Favorite" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Stroke width</h3>
+      <UIcon name="star" size="lg" :stroke-width="1.5" label="Star" />
+    </section>
   </div>
 </template>
 
@@ -324,12 +332,14 @@ import { UIcon } from '@uilo/kit-icon';
 
 ### Props
 
-| Prop     | Type                 | Default     | Description                                                          |
-| -------- | -------------------- | ----------- | -------------------------------------------------------------------- |
-| `size?`  | `IconSize \| number` | `'md'`      | Size token or pixel value; falls back to the global config, then md. |
-| `name?`  | `IconName`           | `undefined` | Preset icon name; omit when using the slot.                          |
-| `label?` | `string`             | `—`         | Accessible name; omitted icons are decorative.                       |
-| `spin?`  | `boolean`            | `false`     | Rotate continuously for loading states.                              |
+| Prop           | Type                 | Default     | Description                                                          |
+| -------------- | -------------------- | ----------- | -------------------------------------------------------------------- |
+| `size?`        | `IconSize \| number` | `'md'`      | Size token or pixel value; falls back to the global config, then md. |
+| `name?`        | `IconName`           | `undefined` | Preset icon name; omit when using the slot.                          |
+| `label?`       | `string`             | `—`         | Accessible name; omitted icons are decorative.                       |
+| `spin?`        | `boolean`            | `false`     | Rotate continuously for loading states.                              |
+| `color?`       | `string`             | `—`         | Icon color; inherits the current text color when omitted.            |
+| `strokeWidth?` | `number \| string`   | `—`         | SVG stroke width; keeps the icon default when omitted.               |
 
 ### Slots
 

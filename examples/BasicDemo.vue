@@ -16,6 +16,14 @@ import { UIcon } from '@uilo/kit-icon';
       <h3 class="demo-item__title">状态图标</h3>
       <UIcon name="check" label="完成" />
     </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">自定义颜色</h3>
+      <UIcon name="heart" size="lg" color="var(--uilo-color-state-danger)" label="收藏" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">描边宽度</h3>
+      <UIcon name="star" size="lg" :stroke-width="1.5" label="星标" />
+    </section>
   </div>
 </template>
 

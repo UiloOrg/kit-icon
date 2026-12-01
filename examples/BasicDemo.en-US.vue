@@ -16,6 +16,14 @@ import { UIcon } from '@uilo/kit-icon';
       <h3 class="demo-item__title">State icon</h3>
       <UIcon name="check" label="Done" />
     </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Custom color</h3>
+      <UIcon name="heart" size="lg" color="var(--uilo-color-state-danger)" label="Favorite" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Stroke width</h3>
+      <UIcon name="star" size="lg" :stroke-width="1.5" label="Star" />
+    </section>
   </div>
 </template>
 
