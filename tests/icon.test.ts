@@ -35,7 +35,7 @@ describe('UIcon', () => {
   it('支持颜色与描边宽度', () => {
     const wrapper = mount(UIcon, { props: { color: '#22c55e', strokeWidth: 1.5 } });
     expect(wrapper.attributes('style')).toContain('color: rgb(34, 197, 94)');
-    expect(wrapper.attributes('style')).toContain('--uilo-icon-stroke-width: 1.5');
+    expect(wrapper.attributes('style')).toContain('--u-icon-stroke-width: 1.5');
     expect(wrapper.classes()).toContain('has-stroke-width');
   });
 

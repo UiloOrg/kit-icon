@@ -86,7 +86,7 @@ const rootStyle = computed(() => {
   };
   if (props.color) style.color = props.color;
   if (props.strokeWidth !== undefined) {
-    style['--uilo-icon-stroke-width'] = String(props.strokeWidth);
+    style['--u-icon-stroke-width'] = String(props.strokeWidth);
   }
   return style;
 });
@@ -125,7 +125,7 @@ const rootStyle = computed(() => {
 }
 
 .u-icon.has-stroke-width :deep(svg) {
-  stroke-width: var(--uilo-icon-stroke-width);
+  stroke-width: var(--u-icon-stroke-width);
 }
 
 .u-icon.is-spin {
