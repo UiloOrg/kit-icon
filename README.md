@@ -364,3 +364,82 @@ Preset icon name.
 ```ts
 keyof typeof ICON_PATHS
 ```
+
+### Functions
+
+#### `createIcon`
+
+```ts
+createIcon(name: string, paths: readonly string[]): Component
+```
+
+| Parameter | Type                | Default | Description |
+| --------- | ------------------- | ------- | ----------- |
+| `name`    | `string`            | —       | —           |
+| `paths`   | `readonly string[]` | —       | —           |
+
+**Returns**：`Component`
+
+### Variables
+
+| Variable              | Type                          | Value | Description |
+| --------------------- | ----------------------------- | ----- | ----------- |
+| `UIconArrowLeft`      | `unknown`                     | —     | —           |
+| `UIconArrowRight`     | `unknown`                     | —     | —           |
+| `UIconArrowUp`        | `unknown`                     | —     | —           |
+| `UIconArrowDown`      | `unknown`                     | —     | —           |
+| `UIconChevronLeft`    | `unknown`                     | —     | —           |
+| `UIconChevronRight`   | `unknown`                     | —     | —           |
+| `UIconChevronUp`      | `unknown`                     | —     | —           |
+| `UIconChevronDown`    | `unknown`                     | —     | —           |
+| `UIconClose`          | `unknown`                     | —     | —           |
+| `UIconCheck`          | `unknown`                     | —     | —           |
+| `UIconPlus`           | `unknown`                     | —     | —           |
+| `UIconMinus`          | `unknown`                     | —     | —           |
+| `UIconSearch`         | `unknown`                     | —     | —           |
+| `UIconRefresh`        | `unknown`                     | —     | —           |
+| `UIconRotate`         | `unknown`                     | —     | —           |
+| `UIconUndo`           | `unknown`                     | —     | —           |
+| `UIconZoomIn`         | `unknown`                     | —     | —           |
+| `UIconZoomOut`        | `unknown`                     | —     | —           |
+| `UIconSettings`       | `unknown`                     | —     | —           |
+| `UIconMoreHorizontal` | `unknown`                     | —     | —           |
+| `UIconMoreVertical`   | `unknown`                     | —     | —           |
+| `UIconEdit`           | `unknown`                     | —     | —           |
+| `UIconTrash`          | `unknown`                     | —     | —           |
+| `UIconCopy`           | `unknown`                     | —     | —           |
+| `UIconDownload`       | `unknown`                     | —     | —           |
+| `UIconUpload`         | `unknown`                     | —     | —           |
+| `UIconShare`          | `unknown`                     | —     | —           |
+| `UIconFilter`         | `unknown`                     | —     | —           |
+| `UIconExternalLink`   | `unknown`                     | —     | —           |
+| `UIconInfo`           | `unknown`                     | —     | —           |
+| `UIconWarning`        | `unknown`                     | —     | —           |
+| `UIconError`          | `unknown`                     | —     | —           |
+| `UIconSuccess`        | `unknown`                     | —     | —           |
+| `UIconQuestion`       | `unknown`                     | —     | —           |
+| `UIconEye`            | `unknown`                     | —     | —           |
+| `UIconEyeOff`         | `unknown`                     | —     | —           |
+| `UIconUser`           | `unknown`                     | —     | —           |
+| `UIconLock`           | `unknown`                     | —     | —           |
+| `UIconMail`           | `unknown`                     | —     | —           |
+| `UIconPhone`          | `unknown`                     | —     | —           |
+| `UIconCalendar`       | `unknown`                     | —     | —           |
+| `UIconClock`          | `unknown`                     | —     | —           |
+| `UIconLocation`       | `unknown`                     | —     | —           |
+| `UIconHome`           | `unknown`                     | —     | —           |
+| `UIconMenu`           | `unknown`                     | —     | —           |
+| `UIconGrid`           | `unknown`                     | —     | —           |
+| `UIconList`           | `unknown`                     | —     | —           |
+| `UIconStar`           | `unknown`                     | —     | —           |
+| `UIconHeart`          | `unknown`                     | —     | —           |
+| `UIconImage`          | `unknown`                     | —     | —           |
+| `UIconPlay`           | `unknown`                     | —     | —           |
+| `UIconPause`          | `unknown`                     | —     | —           |
+| `UIconVolume`         | `unknown`                     | —     | —           |
+| `UIconBell`           | `unknown`                     | —     | —           |
+| `UIconFolder`         | `unknown`                     | —     | —           |
+| `UIconFile`           | `unknown`                     | —     | —           |
+| `UIconLink`           | `unknown`                     | —     | —           |
+| `ICON_PATHS`          | `unknown`                     | —     | —           |
+| `iconRegistry`        | `Record<IconName, Component>` | —     | —           |
