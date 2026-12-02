@@ -338,7 +338,7 @@ import { UIcon } from '@uilo/kit-icon';
 | `name?`        | `IconName`           | `undefined` | 预置图标名称；使用插槽时可省略。                            |
 | `label?`       | `string`             | `—`         | 可访问名称；不传时按装饰性图标处理（aria-hidden）。         |
 | `spin?`        | `boolean`            | `false`     | 是否旋转，用于加载态。                                      |
-| `color?`       | `string`             | `—`         | 图标颜色；不传时继承当前文字颜色。                          |
+| `color?`       | `string`             | `''`        | 图标颜色；不传时继承当前文字颜色。                          |
 | `strokeWidth?` | `number \| string`   | `—`         | SVG 描边宽度；不传时保留图标自身设置。                      |
 
 ### 插槽

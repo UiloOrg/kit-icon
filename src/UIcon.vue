@@ -54,15 +54,16 @@ export type { IconName };
 </script>
 
 <script setup lang="ts">
-import { useComponentSize } from '@uilo/kit-config';
+import { useComponentSize, useComponentProps } from '@uilo/kit-config';
 import { computed } from 'vue';
 
 import { iconRegistry } from './registry';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   spin: false,
   color: '',
 });
+const props = useComponentProps('UIcon', rawProps);
 defineSlots<Slots>();
 
 const SIZES: Record<IconSize, string> = {
@@ -71,10 +72,14 @@ const SIZES: Record<IconSize, string> = {
   lg: '24px',
 };
 
-const size = useComponentSize(props as unknown as { size?: string }, ['sm', 'md', 'lg']);
+const resolvedSize = useComponentSize(
+  props as unknown as { size?: string },
+  ['sm', 'md', 'lg'],
+  'UIcon',
+);
 
 const dimension = computed(() =>
-  typeof props.size === 'number' ? `${props.size}px` : SIZES[size.value],
+  typeof props.size === 'number' ? `${props.size}px` : SIZES[resolvedSize.value],
 );
 
 const preset = computed(() => (props.name ? iconRegistry[props.name] : null));

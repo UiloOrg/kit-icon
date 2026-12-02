@@ -338,7 +338,7 @@ import { UIcon } from '@uilo/kit-icon';
 | `name?`        | `IconName`           | `undefined` | Preset icon name; omit when using the slot.                          |
 | `label?`       | `string`             | `—`         | Accessible name; omitted icons are decorative.                       |
 | `spin?`        | `boolean`            | `false`     | Rotate continuously for loading states.                              |
-| `color?`       | `string`             | `—`         | Icon color; inherits the current text color when omitted.            |
+| `color?`       | `string`             | `''`        | Icon color; inherits the current text color when omitted.            |
 | `strokeWidth?` | `number \| string`   | `—`         | SVG stroke width; keeps the icon default when omitted.               |
 
 ### Slots
