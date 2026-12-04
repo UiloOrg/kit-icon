@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
 import { copyText } from '@uilo/kit-clipboard';
 import { onBeforeUnmount, ref } from 'vue';
 
@@ -30,15 +31,15 @@ onBeforeUnmount(() => {
 <template>
   <ul class="all-icons">
     <li v-for="[name, icon] in icons" :key="name" class="all-icons__item">
-      <button
-        type="button"
+      <UButton
+        variant="ghost"
         class="all-icons__button"
         :aria-label="`复制 ${name}`"
         @click="copy(name)"
       >
         <UIcon size="lg"><component :is="icon" /></UIcon>
         <span class="all-icons__name">{{ copied === name ? '已复制' : name }}</span>
-      </button>
+      </UButton>
     </li>
   </ul>
 </template>
@@ -63,17 +64,19 @@ onBeforeUnmount(() => {
   flex-direction: column;
   align-items: center;
   gap: var(--uilo-space-2);
+  height: auto;
   padding: var(--uilo-space-3);
   border: 1px solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
   background: transparent;
   color: var(--uilo-color-text-primary);
-  cursor: pointer;
+  white-space: normal;
 }
 
 .all-icons__button:hover {
   border-color: var(--uilo-color-action-primary);
   background: var(--uilo-color-bg-subtle);
+  color: var(--uilo-color-text-primary);
 }
 
 .all-icons__button:focus-visible {
