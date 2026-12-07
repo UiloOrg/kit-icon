@@ -134,7 +134,7 @@ onBeforeUnmount(() => {
 <style scoped>
 .all-icons {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(120px, 100%), 1fr));
   gap: var(--uilo-space-2);
   margin: 0;
   padding: 0;
@@ -143,6 +143,7 @@ onBeforeUnmount(() => {
 
 .all-icons__item {
   display: flex;
+  min-width: 0;
 }
 
 .all-icons__button {
@@ -296,6 +297,7 @@ import { UIcon } from '@uilo/kit-icon';
 
 .color-row {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--uilo-space-3);
 }
 

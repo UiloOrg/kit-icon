@@ -47,7 +47,7 @@ onBeforeUnmount(() => {
 <style scoped>
 .all-icons {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--uilo-size-120), 100%), 1fr));
   gap: var(--uilo-space-2);
   margin: 0;
   padding: 0;
@@ -56,6 +56,7 @@ onBeforeUnmount(() => {
 
 .all-icons__item {
   display: flex;
+  min-width: 0;
 }
 
 .all-icons__button {
@@ -66,7 +67,7 @@ onBeforeUnmount(() => {
   gap: var(--uilo-space-2);
   height: auto;
   padding: var(--uilo-space-3);
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
   background: transparent;
   color: var(--uilo-color-text-primary);

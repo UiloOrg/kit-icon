@@ -67,9 +67,9 @@ const props = useComponentProps('UIcon', rawProps);
 defineSlots<Slots>();
 
 const SIZES: Record<IconSize, string> = {
-  sm: '16px',
-  md: '20px',
-  lg: '24px',
+  sm: 'var(--uilo-size-16)',
+  md: 'var(--uilo-size-20)',
+  lg: 'var(--uilo-size-24)',
 };
 
 const resolvedSize = useComponentSize(
@@ -79,7 +79,9 @@ const resolvedSize = useComponentSize(
 );
 
 const dimension = computed(() =>
-  typeof props.size === 'number' ? `${props.size}px` : SIZES[resolvedSize.value],
+  typeof props.size === 'number'
+    ? `calc(${props.size} * var(--uilo-unit))`
+    : SIZES[resolvedSize.value],
 );
 
 const preset = computed(() => (props.name ? iconRegistry[props.name] : null));

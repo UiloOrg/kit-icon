@@ -22,13 +22,17 @@ describe('UIcon', () => {
   });
 
   it('尺寸档位映射到 16 / 20 / 24px', () => {
-    expect(mount(UIcon, { props: { size: 'sm' } }).attributes('style')).toContain('16px');
-    expect(mount(UIcon, { props: { size: 'lg' } }).attributes('style')).toContain('24px');
+    expect(mount(UIcon, { props: { size: 'sm' } }).attributes('style')).toContain(
+      'var(--uilo-size-16)',
+    );
+    expect(mount(UIcon, { props: { size: 'lg' } }).attributes('style')).toContain(
+      'var(--uilo-size-24)',
+    );
   });
 
   it('支持像素尺寸与旋转态', () => {
     const wrapper = mount(UIcon, { props: { size: 32, spin: true } });
-    expect(wrapper.attributes('style')).toContain('32px');
+    expect(wrapper.attributes('style')).toContain('calc(32 * var(--uilo-unit))');
     expect(wrapper.classes()).toContain('is-spin');
   });
 
@@ -76,6 +80,6 @@ describe('预置图标', () => {
       props: { config: { size: 'lg' } },
       slots: { default: () => h(UIcon) },
     });
-    expect(wrapper.find('.u-icon').attributes('style')).toContain('24px');
+    expect(wrapper.find('.u-icon').attributes('style')).toContain('var(--uilo-size-24)');
   });
 });

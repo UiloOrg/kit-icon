@@ -30,14 +30,15 @@ import { UIcon } from '@uilo/kit-icon';
 
 <style scoped>
 .example-row {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--uilo-size-160), 100%), 1fr));
   gap: var(--uilo-space-4);
   color: var(--uilo-color-text-primary);
 }
 
 .color-row {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--uilo-space-3);
 }
 
@@ -59,7 +60,6 @@ import { UIcon } from '@uilo/kit-icon';
 .demo-item {
   display: grid;
   justify-items: start;
-  flex: 1 1 100%;
   gap: var(--uilo-space-2);
   min-width: 0;
 }
