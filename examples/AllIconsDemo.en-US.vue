@@ -80,11 +80,6 @@ onBeforeUnmount(() => {
   color: var(--uilo-color-text-primary);
 }
 
-.all-icons__button:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
-}
-
 .all-icons__name {
   font-size: var(--uilo-font-size-12);
   color: var(--uilo-color-text-secondary);

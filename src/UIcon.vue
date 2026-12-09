@@ -55,6 +55,7 @@ export type { IconName };
 
 <script setup lang="ts">
 import { useComponentSize, useComponentProps } from '@uilo/kit-config';
+import { px } from '@uilo/kit-unit';
 import { computed } from 'vue';
 
 import { iconRegistry } from './registry';
@@ -79,9 +80,7 @@ const resolvedSize = useComponentSize(
 );
 
 const dimension = computed(() =>
-  typeof props.size === 'number'
-    ? `calc(${props.size} * var(--uilo-unit))`
-    : SIZES[resolvedSize.value],
+  typeof props.size === 'number' ? px(props.size) : SIZES[resolvedSize.value],
 );
 
 const preset = computed(() => (props.name ? iconRegistry[props.name] : null));

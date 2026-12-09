@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UIcon 图标
 
 [English](https://github.com/UiloOrg/kit-icon/blob/main/README.md) | 简体中文
@@ -59,8 +66,8 @@ import { UIcon } from '@uilo/kit-icon';
 
 <style scoped>
 .example-row {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--uilo-size-160), 100%), 1fr));
   gap: var(--uilo-space-4);
   color: var(--uilo-color-text-primary);
 }
@@ -68,7 +75,6 @@ import { UIcon } from '@uilo/kit-icon';
 .demo-item {
   display: grid;
   justify-items: start;
-  flex: 1 1 100%;
   gap: var(--uilo-space-2);
   min-width: 0;
 }
@@ -134,7 +140,7 @@ onBeforeUnmount(() => {
 <style scoped>
 .all-icons {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(120px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--uilo-size-120), 100%), 1fr));
   gap: var(--uilo-space-2);
   margin: 0;
   padding: 0;
@@ -154,7 +160,7 @@ onBeforeUnmount(() => {
   gap: var(--uilo-space-2);
   height: auto;
   padding: var(--uilo-space-3);
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
   background: transparent;
   color: var(--uilo-color-text-primary);
@@ -165,11 +171,6 @@ onBeforeUnmount(() => {
   border-color: var(--uilo-color-action-primary);
   background: var(--uilo-color-bg-subtle);
   color: var(--uilo-color-text-primary);
-}
-
-.all-icons__button:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
 }
 
 .all-icons__name {
@@ -289,8 +290,8 @@ import { UIcon } from '@uilo/kit-icon';
 
 <style scoped>
 .example-row {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--uilo-size-160), 100%), 1fr));
   gap: var(--uilo-space-4);
   color: var(--uilo-color-text-primary);
 }
@@ -319,7 +320,6 @@ import { UIcon } from '@uilo/kit-icon';
 .demo-item {
   display: grid;
   justify-items: start;
-  flex: 1 1 100%;
   gap: var(--uilo-space-2);
   min-width: 0;
 }
