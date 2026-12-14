@@ -13,10 +13,10 @@ English | [简体中文](https://github.com/UiloOrg/kit-icon/blob/main/README.zh
 
 Icon container with consistent sizing and accessibility, bundling preset icons and supporting custom SVG slots.
 
-- Category：Basic
-- Since：0.1.1
-- Repository：[UiloOrg/kit-icon](https://github.com/UiloOrg/kit-icon)
-- Documentation：[uilo.dev/components/icon](https://uilo.dev/components/icon)
+- Category: Basic
+- Since: 0.1.1
+- Repository: [UiloOrg/kit-icon](https://github.com/UiloOrg/kit-icon)
+- Documentation: [uiloorg.github.io/kit/components/icon](https://uiloorg.github.io/kit/components/icon)
 
 ## Install
 

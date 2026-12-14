@@ -16,7 +16,7 @@
 - 分类：基础
 - 起始版本：0.1.1
 - 仓库：[UiloOrg/kit-icon](https://github.com/UiloOrg/kit-icon)
-- 文档：[uilo.dev/zh-CN/components/icon](https://uilo.dev/zh-CN/components/icon)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/icon](https://uiloorg.github.io/kit/zh-CN/components/icon)
 
 ## 安装
 
