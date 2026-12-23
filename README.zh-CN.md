@@ -9,8 +9,6 @@
 
 [English](https://github.com/UiloOrg/kit-icon/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
-
 统一图标尺寸与可访问性；内置常用预置图标，也支持 SVG 插槽自定义。
 
 - 分类：基础
