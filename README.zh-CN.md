@@ -12,7 +12,6 @@
 统一图标尺寸与可访问性；内置常用预置图标，也支持 SVG 插槽自定义。
 
 - 分类：基础
-- 起始版本：0.1.1
 - 仓库：[UiloOrg/kit-icon](https://github.com/UiloOrg/kit-icon)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/icon](https://uiloorg.github.io/kit/zh-CN/components/icon)
 
