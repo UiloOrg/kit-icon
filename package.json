@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-icon",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Icon container component for the Uilo frontend base library",
   "type": "module",
   "main": "./dist/index.js",

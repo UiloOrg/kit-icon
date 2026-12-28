@@ -1,4 +1,6 @@
-## 0.2.0 (2026-12-09)
+## [1.0.1](https://github.com/UiloOrg/kit-icon/compare/v1.0.0...v1.0.1) (2026-12-28)
+
+## [1.0.0](https://github.com/UiloOrg/kit-icon/compare/4ac021d5236eb333c1e28d423395c39972df6d2e...v1.0.0) (2026-12-25)
 
 ### Features
 
@@ -6,8 +8,10 @@
 * **basic:** 完善 icon 组件实现、示例与文档 ([90c33ad](https://github.com/UiloOrg/kit-icon/commit/90c33ad158dd20b26f2b459bb27bb8ad9793a1b8))
 * **config:** 接入 componentsDefault 全局默认配置 ([297c9e1](https://github.com/UiloOrg/kit-icon/commit/297c9e18cf2b5e665ad0b8d79007ad4db7fc0f3a))
 * **icon:** support color and stroke width ([3c6e216](https://github.com/UiloOrg/kit-icon/commit/3c6e216d4bbfbfdb3ebd87e9a605eec511a78bfa))
+* 接入 conventional-changelog 双语更新日志 ([a18fe3a](https://github.com/UiloOrg/kit-icon/commit/a18fe3afac8fcd682a9201e33d361bf3f975e6f6))
 * 新增 UIcon 图标容器 ([4ac021d](https://github.com/UiloOrg/kit-icon/commit/4ac021d5236eb333c1e28d423395c39972df6d2e))
 * 新增旋转、撤销与缩放图标预设 ([6d476ff](https://github.com/UiloOrg/kit-icon/commit/6d476ffccf52676001b0ed9a2542e4447914355b))
+* 适配响应式单位、移动端交互与品牌资源 ([05a832a](https://github.com/UiloOrg/kit-icon/commit/05a832a56f62c8b0695f9b57f4e15e926c26a542))
 * 预置 53 个常用图标并补充全量图标文档 ([569dd5f](https://github.com/UiloOrg/kit-icon/commit/569dd5f6b50329311be7c9581d005d1a0e86da39))
 
 ### Bug Fixes
